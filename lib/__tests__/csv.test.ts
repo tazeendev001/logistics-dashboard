@@ -17,7 +17,7 @@ describe("csvField", () => {
 
 describe("shipmentsToCsv", () => {
   it("writes a header and one CRLF-separated row per shipment", () => {
-    const lines = shipmentsToCsv(shipments.slice(0, 2)).split("\r\n");
+    const lines = shipmentsToCsv(shipments.filter(item => ["DEMO-1048", "DEMO-1047"].includes(item.id))).split("\r\n");
     expect(lines[0]).toBe("Shipment,Origin,Destination,Carrier,Status,Progress,Arrival");
     expect(lines).toHaveLength(3);
     expect(lines[1]).toBe("DEMO-1048,Bristol,London,Demo Freight A,In transit,72%,12 Mar · 14:30");
